@@ -1,0 +1,45 @@
+2026-06-23 14:01:34,199 - INFO - Loading dataset from: C:\Users\DELL\Desktop\Coustmer churn prediction\data\customer_churn.csv
+2026-06-23 14:01:34,297 - INFO - Successfully loaded dataset with shape: (5010, 23)
+2026-06-23 14:01:34,298 - INFO - Starting data cleaning process...
+2026-06-23 14:01:34,395 - INFO - Removed 10 duplicate rows.
+2026-06-23 14:01:34,421 - INFO - Imputed 15 missing values in TotalCharges using tenure and monthly charges.
+2026-06-23 14:01:34,445 - INFO - Imputed 10 missing values in TechSupport using mode: 'No'.
+2026-06-23 14:01:34,462 - INFO - Capped 5 outliers in MonthlyCharges to [6.61, 153.65].
+2026-06-23 14:01:34,476 - INFO - Capped 5 outliers in TotalCharges to [-4561.69, 10489.97].
+2026-06-23 14:01:34,485 - INFO - Data cleaning completed. Shape after cleaning: (5000, 23)
+2026-06-23 14:01:34,486 - INFO - Starting feature engineering...
+2026-06-23 14:01:34,541 - INFO - Feature engineering completed. Added 5 new features.
+2026-06-23 14:01:34,542 - INFO - Starting preprocessing and data splitting...
+2026-06-23 14:01:34,553 - INFO - Numerical columns (11): ['SeniorCitizen', 'Tenure', 'MonthlyCharges', 'TotalCharges', 'SupportCalls', 'PaymentDelayDays', 'ChargesPerMonthOfTenure', 'TotalChargesTenureRatio', 'SupportCallsPerMonth', 'ServiceCount', 'HighValueCustomer']
+2026-06-23 14:01:34,554 - INFO - Categorical columns (15): ['Gender', 'Partner', 'Dependents', 'PhoneService', 'MultipleLines', 'InternetService', 'OnlineSecurity', 'OnlineBackup', 'DeviceProtection', 'TechSupport', 'StreamingTV', 'StreamingMovies', 'Contract', 'PaperlessBilling', 'PaymentMethod']
+2026-06-23 14:01:34,757 - INFO - Train split shape: (4000, 52), Test split shape: (1000, 52)
+2026-06-23 14:01:34,758 - INFO - Applying SMOTE to training split...
+2026-06-23 14:01:37,633 - INFO - Resampled Train split shape: (5132, 52)
+2026-06-23 14:01:37,635 - INFO - Training and comparing models...
+2026-06-23 14:01:37,638 - INFO -   Training Logistic Regression...
+2026-06-23 14:01:37,803 - INFO -   Logistic Regression -> Accuracy: 0.9520, F1: 0.9331, AUC: 0.9873
+2026-06-23 14:01:37,803 - INFO -   Training Random Forest...
+2026-06-23 14:01:38,362 - INFO -   Random Forest -> Accuracy: 0.9370, F1: 0.9114, AUC: 0.9855
+2026-06-23 14:01:38,364 - INFO -   Training XGBoost...
+2026-06-23 14:01:39,062 - INFO -   XGBoost -> Accuracy: 0.9690, F1: 0.9568, AUC: 0.9965
+2026-06-23 14:01:39,063 - INFO -   Training Gradient Boosting...
+2026-06-23 14:01:41,476 - INFO -   Gradient Boosting -> Accuracy: 0.9620, F1: 0.9471, AUC: 0.9957
+2026-06-23 14:01:41,476 - INFO -   Training CatBoost...
+2026-06-23 14:01:53,239 - INFO -   CatBoost -> Accuracy: 0.9740, F1: 0.9638, AUC: 0.9978
+2026-06-23 14:01:53,246 - INFO - Best baseline model based on F1-Score: CatBoost
+2026-06-23 14:01:53,247 - INFO - Running GridSearchCV for CatBoost...
+2026-06-23 14:02:40,522 - INFO - Best parameters found: {'depth': 6, 'iterations': 200, 'learning_rate': 0.1}
+2026-06-23 14:02:40,523 - INFO - Best cross-validation F1-Score: 0.9798
+2026-06-23 14:02:40,523 - INFO - Evaluating final tuned model on test split...
+2026-06-23 14:02:40,698 - INFO - ──── Final Metrics (CatBoost) ────
+2026-06-23 14:02:40,699 - INFO - Accuracy:  0.9740
+2026-06-23 14:02:40,700 - INFO - Precision: 0.9586
+2026-06-23 14:02:40,701 - INFO - Recall:    0.9693
+2026-06-23 14:02:40,702 - INFO - F1-Score:  0.9639
+2026-06-23 14:02:40,702 - INFO - ROC-AUC:   0.9976
+2026-06-23 14:02:40,703 - INFO - Saving preprocessing models and logs to files...
+2026-06-23 14:02:40,724 - INFO - Artifacts saved successfully:
+2026-06-23 14:02:40,725 - INFO -   Model:    C:\Users\DELL\Desktop\Coustmer churn prediction\models\model.pkl
+2026-06-23 14:02:40,725 - INFO -   Scaler:   C:\Users\DELL\Desktop\Coustmer churn prediction\models\scaler.pkl
+2026-06-23 14:02:40,725 - INFO -   Encoder:  C:\Users\DELL\Desktop\Coustmer churn prediction\models\encoder.pkl
+2026-06-23 14:02:40,726 - INFO -   Logs:     C:\Users\DELL\Desktop\Coustmer churn prediction\models\preprocessing_logs.json
